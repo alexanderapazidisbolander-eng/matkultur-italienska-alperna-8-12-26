@@ -159,6 +159,22 @@ b{font-weight:800}
 #notes b{color:var(--y)}
 #help{position:fixed;right:16px;bottom:14px;color:rgba(255,255,255,.55);font:13px var(--font);z-index:99}
 
+
+/* bildpar */
+.pair{background:var(--y)}
+.pair .ph{position:absolute;top:0;bottom:0;width:calc(50% - 6px);overflow:hidden}
+.pair .ph.l{left:0}.pair .ph.r{right:0}
+.slide.active.pair .ph.r{animation:phIn 1.1s .15s var(--ease) both}
+@keyframes phIn{from{transform:translateY(100%)}to{transform:none}}
+.pair .ck{position:absolute;left:50px;top:44px;z-index:5}
+.pair .lbl{position:absolute;left:50px;bottom:70px;background:var(--w);padding:22px 34px 26px;border-top:12px solid var(--y);z-index:4;max-width:calc(100% - 100px)}
+.pair .lbl h2{font-size:64px}
+.pair .lbl.wide{left:50%;transform:translateX(-50%);bottom:80px;white-space:nowrap;text-align:center}
+.slide.active .lbl.wide.rise{animation:riseC .8s .7s var(--ease) forwards}
+@keyframes riseC{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translate(-50%,0)}}
+.pair .lbl .dot{color:var(--y);-webkit-text-stroke:0}
+.pair .ph.r .lbl{animation-delay:1s!important}
+h2.big{font-size:110px}
 /* musik */
 #music{position:absolute;right:44px;bottom:40px;z-index:35;display:flex;align-items:center;gap:16px;background:var(--k);color:var(--w);padding:12px 18px 12px 12px;border-left:8px solid var(--y);transition:opacity .8s,transform .8s var(--ease)}
 #music.gone{opacity:0;transform:translateY(30px);pointer-events:none}
@@ -182,298 +198,108 @@ b{font-weight:800}
 <div id="viewport"><div id="stage">
 
 <!-- 1 TITEL -->
-<section class="slide title" data-course="" data-in="zoom" data-notes="Hälsa välkommen. Idag tar vi en resa genom de italienska Alperna – som en meny: förrätt, huvudrätt, dryck och efterrätt.">
+<section class="slide title" data-course="" data-in="zoom" data-notes="Hälsa välkommen. Idag tar vi en resa genom de italienska Alperna – som en meny: antipasti, primi, bevande och dolce.">
   <div class="photo kb" style="background-image:url(img/hero.jpg)"></div>
   <div class="shade"></div>
   <div class="meta">Dolomiterna · Valtellina · Aostadalen</div>
   <div class="content">
     <span class="kicker rise">En meny från bergen</span>
     <h1 class="rise">Matkultur i de italienska Alperna</h1>
-    <p class="rise">Förrätt · Huvudrätt · Dryck · Efterrätt</p>
+    <p class="rise">Antipasti · Primi · Bevande · Dolce</p>
   </div>
 </section>
 
-<!-- 2 INTRO -->
-<section class="slide split" data-course="" data-in="peak" data-notes="Alperna sträcker sig över sex italienska regioner. Grannländerna har satt sin prägel: franskt i Aosta, österrikiskt/tyskt i Sydtyrolen. Bergsmat är bondemat – den ska mätta efter en dag i kylan och gå att lagra hela vintern.">
-  <div class="photo kb" style="background-image:url(img/aosta.jpg)"></div>
-  <div class="bar"></div><div class="tag">Fénis, Aostadalen</div>
-  <div class="text">
-    <span class="kicker rise" style="align-self:flex-start">Varför smakar bergen så här?</span>
-    <h2 class="rise">Bondemat för långa vintrar</h2>
-    <ul class="facts rise">
-      <li><b>Lagra:</b> torka, röka och mogna – kött och ost klarar vintern</li>
-      <li><b>Smör, inte olivolja:</b> korna betar på sommarbetet (<i>alpeggio</i>)</li>
-      <li><b>Bovete, råg & majs</b> växer där vetet har svårt</li>
-      <li><b>Gränsland:</b> fransk prägel i väst, österrikisk i öst</li>
-    </ul>
-  </div>
+<!-- 2 ANTIPASTI: FONTINA · AOSTADALEN -->
+<section class="slide pair" data-course="1" data-in="wipe" data-notes="Fontina DOP görs i Aostadalen av opastöriserad mjölk från lokala kor, ofta på sommarbetet (alpeggio). Mild, nötig och smältande – basen i fonduta valdostana. Aostadalen är Italiens minsta region, med fransk prägel.">
+  <div class="ck"><span class="kicker">Antipasti</span></div>
+  <div class="ph l"><div class="photo kb" style="background-image:url(img/fontina.jpg)"></div></div>
+  <div class="ph r"><div class="photo kb" style="background-image:url(img/aosta.jpg)"></div></div>
+  <div class="lbl wide rise"><h2>Fontina <span class="dot">·</span> Aostadalen</h2></div>
 </section>
 
-<!-- 3 MENY -->
-<section class="slide plain menu" data-course="" data-in="avalanche" data-notes="Här är kvällens meny. Fyra stopp – och vi tar dem i den här ordningen.">
-  <div class="content">
-    <div><span class="kicker rise">Dagens meny</span></div>
-    <div class="grid g4 rise" style="flex:1">
-      <div class="course"><div class="pic" style="background-image:url(img/speck.jpg)"></div><div class="body"><div class="n">01</div><h3>Förrätt</h3><p>Speck, bresaola, alpost & canederli</p></div></div>
-      <div class="course"><div class="pic" style="background-image:url(img/pizzoccheri.jpg)"></div><div class="body"><div class="n">02</div><h3>Huvudrätt</h3><p>Pizzoccheri, polenta & fonduta</p></div></div>
-      <div class="course"><div class="pic" style="background-image:url(img/bombardino.jpg)"></div><div class="body"><div class="n">03</div><h3>Dryck</h3><p>Bergsvin, grappa & après-ski</p></div></div>
-      <div class="course"><div class="pic" style="background-image:url(img/strudel.jpg)"></div><div class="body"><div class="n">04</div><h3>Efterrätt</h3><p>Strudel & Kaiserschmarrn</p></div></div>
-    </div>
-  </div>
+<!-- 3 ANTIPASTI: SPECK + TAGLIERE -->
+<section class="slide pair" data-course="1" data-in="peak" data-notes="Speck Alto Adige (IGP): skinka som kryddas med enbär, lager och peppar, kallröks lätt och lufttorkas i minst 22 veckor. Tagliere = träbräde/plank med charkuterier, ost, bröd och pickles – i Sydtyrolen kallat Marende eller Brettljause.">
+  <div class="ck"><span class="kicker">Antipasti</span></div>
+  <div class="ph l"><div class="photo kb" style="background-image:url(img/speck.jpg)"></div><div class="lbl rise"><h2>Speck</h2></div></div>
+  <div class="ph r"><div class="photo kb" style="background-image:url(img/tagliere.jpg)"></div><div class="lbl rise"><h2>Tagliere</h2></div></div>
 </section>
 
-<!-- 4 SEKTION FÖRRÄTT -->
-<section class="slide section" data-course="1" data-in="wipe" data-notes="Vi börjar med förrätten – i bergen är det nästan alltid ett träbräde med kött och ost.">
-  <div class="num">01</div>
-  <div class="thumb" style="background-image:url(img/speck.jpg)"></div>
-  <div class="content">
-    <div class="label rise">Del 01</div>
-    <h1 class="rise">Förrätt</h1>
-    <div class="it rise">Antipasto · Vorspeise</div>
-  </div>
+<!-- 4 PRIMI: PRIMI + ALPERNA -->
+<section class="slide pair" data-course="2" data-in="wipe" data-notes="Primi = första varma rätten, ofta pasta, risotto eller soppa. I bergen gör man pasta av råg och bovete, t.ex. Schlutzkrapfen från Sydtyrolen (ravioli med spenat och ricotta, brynt smör och parmesan) och pizzoccheri från Valtellina (bovetepasta med potatis, kål och ost).">
+  <div class="ck"><span class="kicker">Primi</span></div>
+  <div class="ph l"><div class="photo kb" style="background-image:url(img/schlutz.jpg)"></div><div class="lbl rise"><h2>Schlutzkrapfen</h2></div></div>
+  <div class="ph r"><div class="photo kb" style="background-image:url(img/alperna.jpg)"></div><div class="lbl rise"><h2>De italienska Alperna</h2></div></div>
 </section>
 
-<!-- 5 SPECK -->
-<section class="slide split" data-course="1" data-in="peak" data-notes="Speck Alto Adige har skyddad geografisk beteckning (IGP). Tumregeln i Sydtyrolen: lite salt, lite rök och mycket frisk luft. Äts på en 'Marende' – sydtyrolsk mellanmålsbricka med bröd, ost och pickles.">
-  <div class="photo kb" style="background-image:url(img/speck.jpg)"></div>
-  <div class="bar"></div><div class="tag">Sydtyrolen</div>
-  <div class="text">
-    <span class="kicker rise" style="align-self:flex-start">Förrätt</span>
-    <h2 class="rise">Speck Alto Adige</h2>
-    <div class="it rise">Rökt & lufttorkad skinka</div>
-    <ul class="facts rise">
-      <li>Kryddas med <b>enbär, lager & peppar</b>, kallröks lätt och lufttorkas</li>
-      <li>Skyddad beteckning (IGP) – mognar i <b>minst 22 veckor</b></li>
-      <li>Serveras på en <b>Marende</b>: träbräde med bröd, ost och pickles</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 6 BRESAOLA + OST -->
-<section class="slide" data-course="1" data-in="zoom" data-notes="Bresaola kommer från Valtellina i Lombardiet – magert nötkött, lufttorkat. Klassiskt med ruccola, citron och olivolja. Osten: Fontina från Aostadalen är basen i fonduta. Bitto görs bara på sommarbetet och kan lagras i över tio år.">
-  <div class="duo-text">
-    <span class="kicker rise" style="align-self:flex-start">Förrätt</span>
-    <h2 class="rise">Bresaola & alpost</h2>
-    <ul class="facts rise">
-      <li><b>Bresaola della Valtellina:</b> lufttorkad nötfilé, skivas tunt med ruccola och citron</li>
-      <li><b>Fontina</b> (Aostadalen): mjuk, nötig ost av opastöriserad mjölk</li>
-      <li><b>Bitto</b> (Valtellina): görs bara på sommarbetet – kan lagras i över tio år</li>
-    </ul>
-  </div>
-  <div class="duo"><div class="photo-a" style="background-image:url(img/bresaola.jpg)"></div><div style="background-image:url(img/fontina.jpg)"></div></div>
-</section>
-
-<!-- 7 CANEDERLI -->
-<section class="slide full" data-course="1" data-in="avalanche" data-notes="Canederli – Knödel på tyska – är en smart resteräddning: gammalt bröd, mjölk, ägg och speck rullas till bollar. Serveras i klar buljong eller med smält smör och ost.">
+<!-- 5 PRIMI: CANEDERLI -->
+<section class="slide full" data-course="2" data-in="avalanche" data-notes="Canederli (Knödel) från Trentino–Sydtyrolen: bollar av gammalt bröd, ägg, mjölk och speck – ett sätt att inte slänga mat. Serveras i het buljong eller med smält smör och ost.">
   <div class="photo kb" style="background-image:url(img/canederli.jpg);background-position:center 40%"></div>
   <div class="shade"></div>
   <div class="card">
-    <span class="kicker rise" style="align-self:flex-start">Förrätt · Trentino–Sydtyrolen</span>
-    <h2 class="rise">Canederli</h2>
-    <p class="rise">Brödbollar av <b>gammalt bröd, ägg, mjölk och speck</b> – bergens sätt att aldrig slänga mat. Serveras i het buljong.</p>
+    <span class="kicker rise" style="align-self:flex-start">Primi</span>
+    <h2 class="rise big">Canederli</h2>
   </div>
 </section>
 
-<!-- 8 SEKTION HUVUDRÄTT -->
-<section class="slide section" data-course="2" data-in="wipe" data-notes="Dags för huvudrätten. Här möts bovete, majs, potatis, smör och ost – mat som håller värmen.">
-  <div class="num">02</div>
-  <div class="thumb" style="background-image:url(img/pizzoccheri.jpg)"></div>
-  <div class="content">
-    <div class="label rise">Del 02</div>
-    <h1 class="rise">Huvudrätt</h1>
-    <div class="it rise">Primo & secondo</div>
-  </div>
+<!-- 6 BEVANDE: VINGÅRD + DRUVA -->
+<section class="slide pair" data-course="3" data-in="wipe" data-notes="Bergsvin odlas på branta terrasser där mycket görs för hand. Valtellina: Nebbiolo (lokalt Chiavennasca), Sforzato görs av torkade druvor. Sydtyrolen: Lagrein och Gewürztraminer, som fått namn efter byn Tramin (bilden). Aostadalen har några av Europas högst belägna vingårdar.">
+  <div class="ck"><span class="kicker">Bevande</span></div>
+  <div class="ph l"><div class="photo kb" style="background-image:url(img/vingard.jpg)"></div><div class="lbl rise"><h2>Vingårdar i Alperna</h2></div></div>
+  <div class="ph r"><div class="photo kb" style="background-image:url(img/druva.jpg)"></div><div class="lbl rise"><h2>Nebbiolo</h2></div></div>
 </section>
 
-<!-- 9 PIZZOCCHERI -->
-<section class="slide split rev" data-course="2" data-in="peak" data-notes="Pizzoccheri är Valtellinas signaturrätt, med byn Teglio som hemort. Platta band av bovetepasta kokas med potatis och kål, varvas med ost och toppas med smör fräst med vitlök och salvia.">
-  <div class="photo kb" style="background-image:url(img/pizzoccheri.jpg)"></div>
-  <div class="bar"></div><div class="tag">Valtellina, Lombardiet</div>
-  <div class="text">
-    <span class="kicker rise" style="align-self:flex-start">Huvudrätt</span>
-    <h2 class="rise">Pizzoccheri</h2>
-    <div class="it rise">Bovetepasta från Teglio</div>
-    <ul class="facts rise">
-      <li>Breda band av <b>bovete</b> kokas med <b>potatis och savojkål</b></li>
-      <li>Varvas med lokal ost (Valtellina Casera)</li>
-      <li>Toppas med <b>smör fräst med vitlök och salvia</b></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 10 POLENTA -->
-<section class="slide split" data-course="2" data-in="zoom" data-notes="Polenta var länge vardagsmaten i bergen. Taragna-varianten blandar majs och bovete – därav den gråbruna färgen – och namnet kommer från den långa trästav man rör med. Serveras ofta med gryta, vilt eller svamp.">
-  <div class="photo kb" style="background-image:url(img/taragna.jpg)"></div>
-  <div class="bar"></div><div class="tag">Lombardiet</div>
-  <div class="text">
-    <span class="kicker rise" style="align-self:flex-start">Huvudrätt</span>
-    <h2 class="rise">Polenta taragna</h2>
-    <div class="it rise">Majs + bovete + mycket ost</div>
-    <ul class="facts rise">
-      <li>Rörs i timmar i kopparkittel med en lång trästav – <i>tarai</i></li>
-      <li>Smör och ost rörs ner tills den blir krämig</li>
-      <li>Serveras med <b>gryta, vilt eller svamp</b> – t.ex. <i>carbonade</i>, nötgryta i rödvin från Aosta</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 11 FONDUTA -->
-<section class="slide full right" data-course="2" data-in="avalanche" data-notes="Fonduta är Aostadalens fondue: Fontina smälts med mjölk, smör och äggulor. Krämigare än den schweiziska. Lyxversionen får vit tryffel från Piemonte.">
-  <div class="photo kb" style="background-image:url(img/fonduta.jpg)"></div>
-  <div class="shade"></div>
-  <div class="card">
-    <span class="kicker rise" style="align-self:flex-start">Huvudrätt · Aostadalen</span>
-    <h2 class="rise">Fonduta valdostana</h2>
-    <p class="rise"><b>Fontina, mjölk, smör och äggulor</b> – krämigare än schweizisk fondue. Doppa bröd, potatis eller polenta. Lyxversionen får <b>vit tryffel</b>.</p>
-  </div>
-</section>
-
-<!-- 12 FLER -->
-<section class="slide plain" data-course="2" data-in="peak" data-notes="Två till att känna till: Schlutzkrapfen från Sydtyrolen och Frico från Friuli längst i öster.">
-  <div class="content">
-    <div><span class="kicker rise">Huvudrätt · två till</span></div>
-    <div class="grid g2 rise" style="flex:1">
-      <div class="box" style="padding:0;overflow:hidden"><div style="height:330px;background:url(img/schlutz.jpg) center/cover"></div><div style="padding:28px 34px;display:flex;flex-direction:column;gap:10px"><div class="region">Sydtyrolen</div><h3>Schlutzkrapfen</h3><p>Halvmåneformade ravioli av rågdeg, fyllda med spenat och ricotta, med brynt smör och parmesan.</p></div></div>
-      <div class="box" style="padding:0;overflow:hidden"><div style="height:330px;background:url(img/frico.jpg) center/cover"></div><div style="padding:28px 34px;display:flex;flex-direction:column;gap:10px"><div class="region">Friuli</div><h3>Frico</h3><p>Montasio-ost och potatis stekt till en gyllene "kaka" – krispig utanpå, smältande inuti.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 13 SEKTION DRYCK -->
-<section class="slide section" data-course="3" data-in="wipe" data-notes="Till maten – och efter skidåkningen – vad dricker man i bergen?">
-  <div class="num">03</div>
-  <div class="thumb" style="background-image:url(img/grappa.jpg)"></div>
-  <div class="content">
-    <div class="label rise">Del 03</div>
-    <h1 class="rise">Dryck</h1>
-    <div class="it rise">Vino · Grappa · Après-ski</div>
-  </div>
-</section>
-
-<!-- 14 VIN -->
-<section class="slide plain" data-course="3" data-in="zoom" data-notes="Bergsvin är 'heroiskt' vin – odlat på branta terrasser där allt görs för hand. I Valtellina heter Nebbiolo-druvan Chiavennasca. Sforzato görs på druvor som torkats några månader. Sydtyrolen har Lagrein och Gewürztraminer, som har fått namn efter byn Tramin. I Aosta odlas vin på över 1000 meters höjd.">
-  <div class="content">
-    <div><span class="kicker rise">Dryck · till maten</span></div>
-    <h2 class="rise">Vin från branta sluttningar</h2>
-    <div class="grid g3 rise big" style="align-items:start;margin-top:20px">
-      <div class="box"><div class="region">Valtellina</div><h3>Nebbiolo på terrasser</h3><p>Kallas <i>Chiavennasca</i> lokalt. <b>Sforzato</b> görs av torkade druvor – kraftigt och perfekt till vilt.</p></div>
-      <div class="box"><div class="region">Sydtyrolen</div><h3>Lagrein & Gewürztraminer</h3><p>Lagrein är en mörk, lokal röd druva. Gewürztraminer har fått sitt namn efter byn <b>Tramin</b>.</p></div>
-      <div class="box"><div class="region">Aostadalen</div><h3>Bland Europas högsta vingårdar</h3><p>Vita <b>Blanc de Morgex</b> odlas på över 1 000 meters höjd, i skuggan av Mont Blanc.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 15 GRAPPA -->
-<section class="slide split rev" data-course="3" data-in="peak" data-notes="Grappa destilleras på pressresterna från vinframställningen – skal, kärnor och stjälkar. Génépy är en örtlikör av alpina malörtsväxter. Båda serveras som digestif.">
+<!-- 7 BEVANDE: GRAPPA -->
+<section class="slide full right" data-course="3" data-in="zoom" data-notes="Grappa destilleras på pressresterna från vinframställningen – skal, kärnor och stjälkar. Dricks som digestif efter maten, eller i kaffet (caffè corretto). I Aostadalen dricks caffè alla valdostana med grappa ur en grolla som skickas runt bordet.">
   <div class="photo kb" style="background-image:url(img/grappa.jpg)"></div>
-  <div class="bar"></div><div class="tag">Digestif</div>
-  <div class="text">
-    <span class="kicker rise" style="align-self:flex-start">Dryck · efter maten</span>
-    <h2 class="rise">Grappa & Génépy</h2>
-    <ul class="facts rise">
-      <li><b>Grappa:</b> destilleras på pressresterna från vinet – skal, kärnor, stjälkar</li>
-      <li><b>Génépy:</b> örtlikör av alpina malörtsväxter, typisk för Aostadalen</li>
-      <li>Ett litet glas efter maten – "för matsmältningen"</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 16 APRES-SKI -->
-<section class="slide" data-course="3" data-in="avalanche" data-notes="Après-ski på italienska! Bombardino – varm äggtoddy med brandy och grädde – förknippas med Livigno. Vin brulé är italiensk glögg. I Aosta dricks caffè alla valdostana ur en grolla: en träskål med flera pipar som skickas runt bordet, med kaffe, grappa, socker och citrusskal. Den ställs inte ner förrän den är tom.">
-  <div class="duo-text">
-    <span class="kicker rise" style="align-self:flex-start">Dryck · après-ski</span>
-    <h2 class="rise">Varmt efter backen</h2>
-    <ul class="facts rise">
-      <li><b>Bombardino:</b> varm äggtoddy med brandy och grädde – förknippas med Livigno</li>
-      <li><b>Vin brulé:</b> italiensk glögg</li>
-      <li><b>Caffè alla valdostana:</b> kaffe, grappa och citrusskal i en <i>grolla</i> – en träskål med flera pipar som går runt bordet</li>
-    </ul>
-  </div>
-  <div class="duo"><div style="background-image:url(img/bombardino.jpg);background-position:center 35%"></div><div style="background-image:url(img/brule.jpg)"></div></div>
-</section>
-
-<!-- 17 SEKTION EFTERRÄTT -->
-<section class="slide section" data-course="4" data-in="wipe" data-notes="Och så – efterrätten. Här märks Österrike tydligast.">
-  <div class="num">04</div>
-  <div class="thumb" style="background-image:url(img/kaiser.jpg)"></div>
-  <div class="content">
-    <div class="label rise">Del 04</div>
-    <h1 class="rise">Efterrätt</h1>
-    <div class="it rise">Dolce · Nachspeise</div>
-  </div>
-</section>
-
-<!-- 18 STRUDEL -->
-<section class="slide full" data-course="4" data-in="zoom" data-notes="Strudel är ett arv från det habsburgska riket. Degen dras ut så tunn att man ska kunna läsa en tidning genom den. Fylls med äpplen, russin, pinjenötter och kanel.">
-  <div class="photo kb" style="background-image:url(img/strudel.jpg)"></div>
   <div class="shade"></div>
   <div class="card">
-    <span class="kicker rise" style="align-self:flex-start">Efterrätt · Sydtyrolen</span>
-    <h2 class="rise">Strudel di mele</h2>
-    <p class="rise">Papperstunn deg runt <b>äpplen, russin, pinjenötter och kanel</b>. Ett arv från Habsburg – serveras med vaniljsås eller vispad grädde.</p>
+    <span class="kicker rise" style="align-self:flex-start">Bevande</span>
+    <h2 class="rise big">Grappa</h2>
   </div>
 </section>
 
-<!-- 19 KAISERSCHMARRN -->
-<section class="slide split rev" data-course="4" data-in="peak" data-notes="Kaiserschmarrn – kejsarens röra – är en tjock pannkaka som rivs sönder i pannan. Den finns på nästan varje rifugio i Dolomiterna. Från Aosta: tegole, tunna mandelkakor formade som takpannor.">
-  <div class="photo kb" style="background-image:url(img/kaiser.jpg)"></div>
-  <div class="bar"></div><div class="tag">Dolomiterna</div>
-  <div class="text">
-    <span class="kicker rise" style="align-self:flex-start">Efterrätt</span>
-    <h2 class="rise">Kaiserschmarrn</h2>
-    <div class="it rise">"Kejsarens röra"</div>
-    <ul class="facts rise">
-      <li>Fluffig pannkaka som <b>rivs sönder i pannan</b> och pudras med florsocker</li>
-      <li>Med <b>lingonsylt eller äppelmos</b> – klassiker på bergsstugorna (<i>rifugi</i>)</li>
-      <li>Bonus från Aosta: <b>tegole</b>, tunna mandelkakor formade som takpannor</li>
-    </ul>
-  </div>
+<!-- 8 DOLCE: STRUDEL + KAISERSCHMARRN -->
+<section class="slide pair" data-course="4" data-in="wipe" data-notes="Apfelstrudel: papperstunn deg runt äpplen, russin, pinjenötter och kanel – ett arv från Habsburg. Kaiserschmarrn ('kejsarens röra'): tjock pannkaka som rivs sönder i pannan, med florsocker och lingonsylt eller äppelmos. Finns på nästan varje bergsstuga (rifugio) i Dolomiterna.">
+  <div class="ck"><span class="kicker">Dolce</span></div>
+  <div class="ph l"><div class="photo kb" style="background-image:url(img/strudel.jpg)"></div><div class="lbl rise"><h2>Apfelstrudel</h2></div></div>
+  <div class="ph r"><div class="photo kb" style="background-image:url(img/kaiser.jpg)"></div><div class="lbl rise"><h2>Kaiserschmarrn</h2></div></div>
 </section>
 
-<!-- 20 AVSLUT -->
-<section class="slide title" data-course="" data-in="avalanche" data-notes="Sammanfatta: bergens mat formas av klimatet, av grannarna och av att inget får gå till spillo. Tack – frågor?">
-  <div class="photo kb" style="background-image:url(img/livigno.jpg)"></div>
-  <div class="shade" style="background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.3) 70%)"></div>
-  <div class="content" style="bottom:110px">
-    <span class="kicker rise">Att ta med sig</span>
-    <h1 class="rise" style="font-size:104px">Buon appetito!</h1>
-    <ul class="facts rise" style="color:#fff;max-width:980px">
-      <li><b>Klimatet</b> styr: lagra, torka, mogna</li>
-      <li><b>Grannarna</b> syns: franskt i väst, österrikiskt i öst</li>
-      <li><b>Inget slängs:</b> gammalt bröd blir canederli, pressrester blir grappa</li>
-    </ul>
-  </div>
+<!-- 9 DOLCE: BOVETETÅRTA + MARILLENKNÖDEL -->
+<section class="slide pair" data-course="4" data-in="peak" data-notes="Bovetetårta (torta di grano saraceno / Schwarzplententorte): mjuk tårta av bovetemjöl och nötter, fylld med lingonsylt – typisk för Sydtyrolen och Valtellina. Marillenknödel: aprikoser inbakade i en deg av kvarg eller potatis, rullade i smörfräst ströbröd och socker.">
+  <div class="ck"><span class="kicker">Dolce</span></div>
+  <div class="ph l"><div class="photo kb" style="background-image:url(img/buchweizen.jpg)"></div><div class="lbl rise"><h2>Bovetetårta</h2></div></div>
+  <div class="ph r"><div class="photo kb" style="background-image:url(img/marillen.jpg)"></div><div class="lbl rise"><h2>Marillenknödel</h2></div></div>
 </section>
 
-<!-- 21 KÄLLOR -->
-<section class="slide plain" data-course="" data-in="zoom" data-notes="Bildkällor.">
+<!-- 10 KÄLLOR -->
+<section class="slide plain" data-course="" data-in="zoom" data-notes="Tack! Frågor?">
   <div class="content" style="gap:26px">
-    <div><span class="kicker">Bildkällor</span></div>
-    <p style="font-size:22px">Alla foton från Wikimedia Commons, under respektive fotografs licens (främst CC BY / CC BY-SA). Se filsidorna för upphovsperson.</p>
-    <ul class="credits" style="columns:2;column-gap:60px;list-style:none">
+    <div><span class="kicker">Grazie!</span></div>
+    <h2>Buon appetito</h2>
+    <p style="font-size:20px;margin-top:20px"><b>Bildkällor:</b> alla foton från Wikimedia Commons under respektive fotografs licens (CC0 / CC BY / CC BY-SA). Klicka för filsida och upphovsperson.</p>
+    <ul class="credits" style="columns:3;column-gap:50px;list-style:none">
       <li><a href="https://commons.wikimedia.org/wiki/File:Faloria_Cortina_d'Ampezzo_10.jpg">Faloria Cortina d'Ampezzo 10.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:CastelloDiFénisJuly292023_06.jpg">CastelloDiFénisJuly292023_06.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Südtiroler_Speck_g.g.A._mit_Gütesiegel.jpg">Südtiroler Speck g.g.A. mit Gütesiegel.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Brisaula.jpg">Brisaula.jpg</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Fontina_DOP.jpg">Fontina DOP.jpg</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:CastelloDiFénisJuly292023_06.jpg">Castello di Fénis</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Südtiroler_Speck_g.g.A._mit_Gütesiegel.jpg">Südtiroler Speck g.g.A.</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Brettljause_Speck_Käse_Kaminwurz_Vinschgerl.JPG">Brettljause (Benreis)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Schlutzkrapfen_South_Tyrol_(3).JPG">Schlutzkrapfen South Tyrol</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Sassolungo_from_Alpe_di_Siusi.jpg">Sassolungo from Alpe di Siusi</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Semmelknödel.jpg">Semmelknödel.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Pizzoccheri.jpg">Pizzoccheri.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Polenta_taragna_tavola_e_coltella.jpg">Polenta taragna tavola e coltella.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Fondue_dish.jpg">Fondue dish.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Schlutzkrapfen_South_Tyrol_(3).JPG">Schlutzkrapfen South Tyrol (3).JPG</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Fricotenero.jpg">Fricotenero.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:A_glass_of_tasty_grappa.jpg">A glass of tasty grappa.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Bombardino.jpg">Bombardino.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Glühwein-Zubereitung.JPG">Glühwein-Zubereitung.JPG</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:2015_0723_Apfelstrudel_Gaislachalm_Sölden.jpg">Apfelstrudel Gaislachalm Sölden.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:2015_0731_Kaiserschmarrn_Apfelsoße_Edelweisshütte_Sölden.jpg">Kaiserschmarrn Edelweisshütte Sölden.jpg</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Livigno_sera.jpg">Livigno sera.jpg</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Tramin_2.JPG">Tramin (Plentn)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Close_up_of_Nebbiolo_cluster_in_Italy.jpg">Nebbiolo cluster (Hanna)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:A_glass_of_tasty_grappa.jpg">A glass of tasty grappa</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:2015_0723_Apfelstrudel_Gaislachalm_Sölden.jpg">Apfelstrudel Gaislachalm</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:2015_0731_Kaiserschmarrn_Apfelsoße_Edelweisshütte_Sölden.jpg">Kaiserschmarrn Edelweisshütte</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Buchweizentorte.jpg">Buchweizentorte (Wualex)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Marillenknödel_Gasthaus_zur_Krone_Laas.jpg">Marillenknödel, Laas (Whgler)</a></li>
     </ul>
   </div>
 </section>
 
 <div class="wipe" id="wipe"></div>
-<div id="courses"><span data-c="1">Förrätt</span><span data-c="2">Huvudrätt</span><span data-c="3">Dryck</span><span data-c="4">Efterrätt</span></div>
+<div id="courses"><span data-c="1">Antipasti</span><span data-c="2">Primi</span><span data-c="3">Bevande</span><span data-c="4">Dolce</span></div>
 <div id="count"></div>
 <div id="music"><div class="yt"><div id="ytplayer"></div></div><div class="info"><div class="song">Sarà perché ti amo</div><div class="artist">Ricchi e Poveri</div><button id="playbtn" type="button">▶ Spela<span class="eq"><i></i><i></i><i></i></span></button></div></div>
 <div id="progress"></div>
