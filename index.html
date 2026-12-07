@@ -168,7 +168,8 @@ b{font-weight:800}
 #music .song{font-weight:800;font-size:19px}
 #music .artist{font-size:15px;opacity:.7}
 #music button{align-self:flex-start;font:800 15px var(--font);letter-spacing:.1em;text-transform:uppercase;background:var(--y);color:var(--k);border:0;padding:9px 14px;cursor:pointer}
-#music .eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px;margin-left:8px;vertical-align:middle}
+#music.playing .eq{display:inline-flex}
+#music .eq{display:none;gap:3px;align-items:flex-end;height:16px;margin-left:8px;vertical-align:middle}
 #music .eq i{width:4px;background:var(--k);height:4px}
 #music.playing .eq i{animation:eq .6s ease-in-out infinite alternate}
 #music.playing .eq i:nth-child(2){animation-delay:.2s}#music.playing .eq i:nth-child(3){animation-delay:.4s}
