@@ -175,6 +175,17 @@ b{font-weight:800}
 .pair .lbl .dot{color:var(--y);-webkit-text-stroke:0}
 .pair .ph.r .lbl{animation-delay:1s!important}
 h2.big{font-size:110px}
+
+/* tre bilder */
+.trio{background:var(--y)}
+.trio .ph{position:absolute;top:0;bottom:0;width:calc(33.333% - 8px);overflow:hidden}
+.trio .p1{left:0}.trio .p2{left:calc(33.333% + 4px)}.trio .p3{right:0}
+.slide.active.trio .p2{animation:phIn 1.1s .15s var(--ease) both}
+.slide.active.trio .p3{animation:phIn 1.1s .35s var(--ease) both}
+.trio .ck{position:absolute;left:44px;top:44px;z-index:5}
+.trio .lbl{position:absolute;left:30px;bottom:70px;background:var(--w);padding:18px 26px 22px;border-top:12px solid var(--y);z-index:4;max-width:calc(100% - 60px)}
+.trio .lbl h2{font-size:46px}
+.trio .p2 .lbl{animation-delay:1s!important}.trio .p3 .lbl{animation-delay:1.2s!important}
 /* musik */
 #music{position:absolute;right:44px;bottom:40px;z-index:35;display:flex;align-items:center;gap:16px;background:var(--k);color:var(--w);padding:12px 18px 12px 12px;border-left:8px solid var(--y);transition:opacity .8s,transform .8s var(--ease)}
 #music.gone{opacity:0;transform:translateY(30px);pointer-events:none}
@@ -241,21 +252,12 @@ h2.big{font-size:110px}
   </div>
 </section>
 
-<!-- 6 BEVANDE: VINGÅRD + DRUVA -->
-<section class="slide pair" data-course="3" data-in="wipe" data-notes="Bergsvin odlas på branta terrasser där mycket görs för hand. Valtellina: Nebbiolo (lokalt Chiavennasca), Sforzato görs av torkade druvor. Sydtyrolen: Lagrein och Gewürztraminer, som fått namn efter byn Tramin (bilden). Aostadalen har några av Europas högst belägna vingårdar.">
+<!-- 6 BEVANDE: EN BILD -->
+<section class="slide trio" data-course="3" data-in="wipe" data-notes="(ca 2 min) 1. VINGÅRDARNA: I de italienska Alperna odlas vin på branta sluttningar och smala terrasser med stenmurar. Det kallas ofta 'heroiskt vin', eftersom nästan allt måste göras för hand – maskiner kommer inte fram. Bilden är från Tramin i Sydtyrolen. Byn har gett namn åt druvan Gewürztraminer. I Aostadalen finns några av Europas högst belägna vingårdar, på över 1000 meters höjd nära Mont Blanc. 2. DRUVAN: Det här är Nebbiolo, samma druva som i Barolo. I Valtellina i Lombardiet kallas den Chiavennasca. Därifrån kommer Sforzato: druvorna torkas i några månader innan de pressas, så vinet blir kraftigt och koncentrerat – perfekt till vilt och lagrade ostar. I Sydtyrolen dricker man också gärna den lokala röda druvan Lagrein. 3. GRAPPA: Inget går till spillo i bergen. Det som blir kvar när vinet är pressat – skal, kärnor och stjälkar – destilleras till grappa. Den dricks som digestif efter maten, 'för matsmältningen', eller slås i espresson: caffè corretto. I Aostadalen finns en rolig tradition: caffè alla valdostana, kaffe med grappa och citrusskal som serveras i en grolla – en träskål med flera pipar. Den skickas runt bordet och alla dricker ur samma skål, och man ställer inte ner den förrän den är tom. Avslut: Så vinet hör till maten, och grappan avslutar den – och nu är det dags för efterrätt.">
   <div class="ck"><span class="kicker">Bevande</span></div>
-  <div class="ph l"><div class="photo kb" style="background-image:url(img/vingard.jpg)"></div><div class="lbl rise"><h2>Vingårdar i Alperna</h2></div></div>
-  <div class="ph r"><div class="photo kb" style="background-image:url(img/druva.jpg)"></div><div class="lbl rise"><h2>Nebbiolo</h2></div></div>
-</section>
-
-<!-- 7 BEVANDE: GRAPPA -->
-<section class="slide full right" data-course="3" data-in="zoom" data-notes="Grappa destilleras på pressresterna från vinframställningen – skal, kärnor och stjälkar. Dricks som digestif efter maten, eller i kaffet (caffè corretto). I Aostadalen dricks caffè alla valdostana med grappa ur en grolla som skickas runt bordet.">
-  <div class="photo kb" style="background-image:url(img/grappa.jpg)"></div>
-  <div class="shade"></div>
-  <div class="card">
-    <span class="kicker rise" style="align-self:flex-start">Bevande</span>
-    <h2 class="rise big">Grappa</h2>
-  </div>
+  <div class="ph p1"><div class="photo kb" style="background-image:url(img/vingard.jpg)"></div><div class="lbl rise"><h2>Vingårdar i Alperna</h2></div></div>
+  <div class="ph p2"><div class="photo kb" style="background-image:url(img/druva.jpg)"></div><div class="lbl rise"><h2>Nebbiolo</h2></div></div>
+  <div class="ph p3"><div class="photo kb" style="background-image:url(img/grappa.jpg)"></div><div class="lbl rise"><h2>Grappa</h2></div></div>
 </section>
 
 <!-- 8 DOLCE: STRUDEL + KAISERSCHMARRN -->
